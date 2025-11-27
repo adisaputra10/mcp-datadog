@@ -75,6 +75,27 @@ class MCPServer {
 
   defineTools() {
     return {
+      query_metrics: {
+        description: "General purpose query for any Datadog metric. Use this when other specific tools don't match your needs.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: {
+              type: "string",
+              description: "Datadog metric query string (e.g., avg:system.cpu.user{*}, sum:kubernetes.pods.running{kube_namespace:default})"
+            },
+            from: {
+              type: "integer",
+              description: "Start time in Unix timestamp (seconds)"
+            },
+            to: {
+              type: "integer",
+              description: "End time in Unix timestamp (seconds)"
+            }
+          },
+          required: ["query", "from", "to"]
+        }
+      },
       query_kubernetes_metrics: {
         description: "Query Kubernetes metrics from Datadog",
         inputSchema: {
@@ -364,6 +385,8 @@ class MCPServer {
   async executeToolCall(toolName, args) {
     try {
       switch (toolName) {
+        case 'query_metrics':
+          return await this.queryMetrics(args);
         case 'query_kubernetes_metrics':
           return await this.queryKubernetesMetrics(args);
         case 'query_deployment_pods':
@@ -378,7 +401,7 @@ class MCPServer {
           return await this.listDatabases(args);
         case 'list_all_hosts':
           return await this.listAllHosts(args);
-        case 'get_host':
+        case 'get_host_detail':
           return await this.getHostDetail(args);
         case 'get_namespace_metrics':
           return await this.getNamespaceMetrics(args);
@@ -395,6 +418,40 @@ class MCPServer {
         ],
         isError: true
       };
+    }
+  }
+
+  async queryMetrics(args) {
+    try {
+      // Validate timestamps
+      const from = parseInt(args.from);
+      const to = parseInt(args.to);
+      const now = Math.floor(Date.now() / 1000);
+      
+      if (from > now || to > now || from <= 0 || to <= 0) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Error: Invalid timestamp. from=${from}, to=${to}. Current time=${now}. Make sure to use Unix timestamp in seconds (not milliseconds).`
+            }
+          ]
+        };
+      }
+      
+      const query = args.query;
+      const output = executeCliQuery(query, from, to);
+      
+      return {
+        content: [
+          {
+            type: "text",
+            text: output
+          }
+        ]
+      };
+    } catch (error) {
+      throw error;
     }
   }
 

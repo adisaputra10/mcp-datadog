@@ -18,7 +18,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/mcp-datadog-playcourt"
+    "url": "https://github.com/adisaputra10/mcp-datadog"
   },
   "scripts": {
     "start": "node index.js",

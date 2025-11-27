@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+*.log
+dist/
+test-*.js
+get-hourly-data.js
+hosts-list.txt
+cpu-results.txt
+.git
+.gitignore

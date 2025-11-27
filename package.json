@@ -1,0 +1,48 @@
+{
+  "name": "mcp-datadog-playcourt",
+  "version": "1.0.0",
+  "description": "MCP Server for Datadog API - Playcourt Edition",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "mcp-datadog-playcourt": "./mcp-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "datadog",
+    "monitoring",
+    "kubernetes",
+    "apm"
+  ],
+  "author": "Playcourt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/mcp-datadog-playcourt"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "query": "node index.js query-metrics",
+    "export": "node index.js query-metrics-export",
+    "list": "node index.js list-deployments",
+    "deployment": "node index.js query-deployment",
+    "test": "node index.js --test",
+    "apm-services": "node index.js apm-services",
+    "apm-metrics": "node index.js apm-metrics",
+    "hosts": "node index.js hosts",
+    "host-metrics": "node index.js host-metrics",
+    "host-cpu-memory": "node index.js host-cpu-memory",
+    "databases": "node index.js databases",
+    "dbm-metrics": "node index.js dbm-metrics",
+    "mcp-server": "node mcp-server.js",
+    "mcp-test": "node test-mcp-client.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
